@@ -1,1 +1,99 @@
+#!name=番茄小说去广告
+#!desc=移除开屏、信息流及内部页面广告，优化阅读体验
+#!author=Custom
+#!version=1.0
 
+[General]
+bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.1,17.0.0.0/8,192.168.0.0/16
+skip-proxy = 127.0.0.1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,100.64.0.0/10,localhost,*.local
+dns-server = system
+ipv6 = false
+
+[Rule]
+# 拦截穿山甲Pangle广告SDK
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,byteoversea.com,REJECT
+DOMAIN-SUFFIX,bytedance.com,REJECT
+DOMAIN-SUFFIX,bytedapm.com,REJECT
+DOMAIN-SUFFIX,bytedance.net,REJECT
+DOMAIN-SUFFIX,snssdk.com,REJECT
+DOMAIN-SUFFIX,ctobsnssdk.com,REJECT
+DOMAIN-SUFFIX,ib.snssdk.com,REJECT
+DOMAIN-SUFFIX,isnssdk.com,REJECT
+DOMAIN-SUFFIX,toutiao.com,REJECT
+DOMAIN-SUFFIX,toutiaocloud.com,REJECT
+DOMAIN-SUFFIX,toutiaopage.com,REJECT
+
+# 拦截常见广告联盟与数据统计
+DOMAIN-SUFFIX,umeng.com,REJECT
+DOMAIN-SUFFIX,umtrack.com,REJECT
+DOMAIN-SUFFIX,allawnos.com,REJECT
+DOMAIN-SUFFIX,openudid.com,REJECT
+DOMAIN-SUFFIX,mob.com,REJECT
+DOMAIN-SUFFIX,trackingio.com,REJECT
+DOMAIN-SUFFIX,shuzilm.cn,REJECT
+DOMAIN-SUFFIX,oupengcloud.com,REJECT
+
+# 番茄小说特定广告域名
+DOMAIN-SUFFIX,ad.360in.com,REJECT
+DOMAIN-SUFFIX,ad.dui1dui.com,REJECT
+DOMAIN-SUFFIX,ads.prisacom.com,REJECT
+DOMAIN-SUFFIX,aliyuncs.com,REJECT
+DOMAIN-SUFFIX,wandoujia.com,REJECT
+DOMAIN-SUFFIX,xiaomi.com,REJECT
+DOMAIN-SUFFIX,qhmsg.com,REJECT
+DOMAIN-SUFFIX,o2oapp.com,REJECT
+
+# 关键词拦截
+DOMAIN-KEYWORD,toutiao,REJECT
+DOMAIN-KEYWORD,pangolin,REJECT
+DOMAIN-KEYWORD,snssdk,REJECT
+DOMAIN-KEYWORD,bytedance,REJECT
+DOMAIN-KEYWORD,ad,REJECT
+DOMAIN-KEYWORD,ads,REJECT
+DOMAIN-KEYWORD,tracker,REJECT
+DOMAIN-KEYWORD,analytics,REJECT
+
+[Host]
+# 广告域名强制解析到本地
+ad.360in.com = 127.0.0.1
+ad.dui1dui.com = 127.0.0.1
+ads.prisacom.com = 127.0.0.1
+byteoversea.com = 127.0.0.1
+snssdk.com = 127.0.0.1
+pangolin-sdk-toutiao.com = 127.0.0.1
+pglstatp-toutiao.com = 127.0.0.1
+openudid.com = 127.0.0.1
+allawnos.com = 127.0.0.1
+mob.com = 127.0.0.1
+umeng.com = 127.0.0.1
+umtrack.com = 127.0.0.1
+trackingio.com = 127.0.0.1
+shuzilm.cn = 127.0.0.1
+ctobsnssdk.com = 127.0.0.1
+isnssdk.com = 127.0.0.1
+bytedapm.com = 127.0.0.1
+toutiaocloud.com = 127.0.0.1
+
+[URL Rewrite]
+# 重定向广告请求到本地
+^https?:\/\/ad\.360in\.com\/ - reject
+^https?:\/\/ad\.dui1dui\.com\/ - reject
+^https?:\/\/ads\.prisacom\.com\/ - reject
+^https?:\/\/byteoversea\.com\/ - reject
+^https?:\/\/pangolin-sdk-toutiao\.com\/ - reject
+^https?:\/\/pglstatp-toutiao\.com\/ - reject
+^https?:\/\/allawnos\.com\/ - reject
+^https?:\/\/snssdk\.com\/ - reject
+^https?:\/\/ctobsnssdk\.com\/ - reject
+^https?:\/\/ib\.snssdk\.com\/ - reject
+
+# 拦截特定API路径
+^https?:\/\/[\w-]+\.snssdk\.com\/api\/ad\/ - reject
+^https?:\/\/[\w-]+\.bytedance\.com\/ad\/ - reject
+^https?:\/\/[\w-]+\.toutiao\.com\/api\/ad\/ - reject
+
+[MITM]
+hostname = %APPEND% ad.360in.com, ad.dui1dui.com, ads.prisacom.com, byteoversea.com, snssdk.com, pangolin-sdk-toutiao.com, pglstatp-toutiao.com, openudid.com, allawnos.com, mob.com, umeng.com, trackingio.com, shuzilm.cn, ctobsnssdk.com, isnssdk.com, bytedapm.com, toutiaocloud.com, bytedance.com, ib.snssdk.com
